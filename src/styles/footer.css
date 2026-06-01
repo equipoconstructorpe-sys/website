@@ -66,10 +66,58 @@
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  padding: 26px var(--pad);
+  padding: 26px var(--pad) 70px;
   border-top: 1px solid var(--line-d2);
   font-size: 13.5px;
   color: #6f7886;
+}
+
+/* ---- always-visible certification strip ---- */
+.cert-strip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 44px;
+  background: rgba(10, 17, 25, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-d);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 var(--pad);
+}
+.cert-strip .cs-lbl {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6f7886;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.cs-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--line-d);
+  flex-shrink: 0;
+}
+.cs-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .cert-strip { gap: 12px; padding: 0 20px; }
+  .cert-strip .cs-lbl { display: none; }
+  .cs-divider:first-of-type { display: none; }
 }
 .foot-bottom .sep { color: var(--accent); }
 .foot-bottom a:hover { color: #fff; }

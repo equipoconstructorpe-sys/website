@@ -19,7 +19,7 @@ import '../styles/footer.css';
     <div class="hero-grid">
       <div class="hero-left">
         <div class="eyebrow hero-eyebrow hero-anim a1">
-          <span class="num">01</span> Equipo Constructor Perú — Ingeniería &amp; Construcción
+          Equipo Constructor Perú — Ingeniería &amp; Construcción
         </div>
         <h1 class="hero-anim a2">Construimos <em>confianza</em>. Transformamos espacios con excelencia.</h1>
         <p class="hero-sub hero-anim a3">
@@ -46,13 +46,13 @@ import '../styles/footer.css';
   <!-- clients band -->
   <div class="clients">
     <div class="wrap">
-      <span class="lbl">Clientes</span>
+      <span class="lbl reveal">Clientes</span>
       <div class="clients-row">
-        <div class="client">Real Plaza</div>
-        <div class="client">Intercorp Retail</div>
-        <div class="client">Mall Aventura</div>
-        <div class="client">Sodimac</div>
-        <div class="client">Tottus</div>
+        <div class="client reveal"><img src="/images/clients/rp.png" alt="Real Plaza" /></div>
+        <div class="client reveal d1"><img src="/images/clients/Interproperties.png" alt="Interproperties Perú" /></div>
+        <div class="client reveal d2"><img src="/images/clients/mallaventura.png" alt="Mall Aventura" /></div>
+        <div class="client reveal d3"><img src="/images/clients/happyland.png" alt="Happyland" /></div>
+        <div class="client reveal d4"><img src="/images/clients/loogo.png" alt="COPRACSA" /></div>
       </div>
     </div>
   </div>
@@ -61,7 +61,7 @@ import '../styles/footer.css';
   <section class="section" id="nosotros">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow"><span class="num">02</span> Nosotros</div>
+        <div class="eyebrow">Nosotros</div>
         <h2 class="sec-title">Quiénes somos</h2>
       </div>
 
@@ -138,7 +138,7 @@ import '../styles/footer.css';
     <div class="wrap">
       <div class="serv-intro">
         <div class="reveal">
-          <div class="eyebrow"><span class="num">03</span> Servicios</div>
+          <div class="eyebrow">Servicios</div>
           <h2 class="sec-title" style="margin-top:22px;">Lo que hacemos</h2>
         </div>
         <p class="lead reveal d1">
@@ -203,7 +203,7 @@ import '../styles/footer.css';
   <section class="section" id="proyectos" style="background:var(--paper-2);">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow"><span class="num">04</span> Proyectos</div>
+        <div class="eyebrow">Proyectos</div>
         <h2 class="sec-title">Obras que nos respaldan</h2>
       </div>
       <div class="proj-grid">
@@ -257,7 +257,7 @@ import '../styles/footer.css';
   <section class="section" id="sostenibilidad">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow"><span class="num">05</span> Sostenibilidad</div>
+        <div class="eyebrow">Sostenibilidad</div>
         <h2 class="sec-title">Construimos hoy, cuidando el mañana</h2>
         <p class="body" style="margin-top:24px;max-width:620px;">
           Integramos criterios ambientales, sociales y de seguridad en cada etapa de obra: reducir el impacto de nuestras
@@ -289,25 +289,10 @@ import '../styles/footer.css';
     <div class="wrap">
       <div class="contact-grid">
         <div class="contact-left reveal">
-          <div class="eyebrow on-dark"><span class="num">06</span> Contacto</div>
+          <div class="eyebrow on-dark">Contacto</div>
           <h2 class="sec-title">Conversemos sobre tu proyecto.</h2>
-          <div class="contact-info">
-            <div class="ci-item">
-              <span class="k">Dirección</span>
-              <span class="v">[ Dirección de la empresa ]<br />Lima, Perú</span>
-            </div>
-            <div class="ci-item">
-              <span class="k">Teléfono</span>
-              <span class="v">[ +51 000 000 000 ]</span>
-            </div>
-            <div class="ci-item">
-              <span class="k">Correo</span>
-              <span class="v">[ contacto@equipoconstructor.pe ]</span>
-            </div>
-            <div class="ci-item">
-              <span class="k">Horario</span>
-              <span class="v">[ Lun – Vie · 8:00 a.m. – 6:00 p.m. ]</span>
-            </div>
+          <div class="contact-img">
+            <img src="/images/det-obra.jpg" alt="Obra — Equipo Constructor Perú" />
           </div>
         </div>
 
@@ -318,19 +303,28 @@ import '../styles/footer.css';
     </div>
   </section>
 
+  <!-- ======================= CERT STRIP (fixed) ======================= -->
+  <div class="cert-strip">
+    <span class="cs-lbl">Certificaciones</span>
+    <div class="cs-divider"></div>
+    <img class="cs-img" src="https://4nj6016hvx.ufs.sh/f/rQSo5dPxum06J0TIrIxqQZxgjHCB5khn04z1fiGFRc7WEPo6" alt="Mega · Homologado" draggable="false" />
+    <div class="cs-divider"></div>
+    <img class="cs-img" src="https://4nj6016hvx.ufs.sh/f/rQSo5dPxum06GwZ9bdI96BoJMj5LYqPpNUEmKfIg43ahSQHi" alt="Hodelpe" draggable="false" />
+  </div>
+
   <!-- ======================= FOOTER ======================= -->
   <footer class="footer">
-    <div class="cert">
+    <div class="cert reveal">
       <span class="lbl">Certificaciones</span>
       <div class="cert-badge">Mega · Homologado</div>
       <div class="cert-badge">Hodelpe</div>
     </div>
     <div class="foot-main">
-      <div class="foot-brand">
+      <div class="foot-brand reveal">
         <div class="display serif">Equipo Constructor</div>
         <p>Ingeniería, construcción y mantenimiento con presencia nacional. Construimos confianza.</p>
       </div>
-      <div class="foot-col">
+      <div class="foot-col reveal d1">
         <h4>Navegación</h4>
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
@@ -338,14 +332,14 @@ import '../styles/footer.css';
         <a href="#sostenibilidad">Sostenibilidad</a>
         <a href="#contacto">Contacto</a>
       </div>
-      <div class="foot-col">
+      <div class="foot-col reveal d2">
         <h4>Contacto</h4>
         <a href="#contacto">[ +51 000 000 000 ]</a>
         <a href="#contacto">[ contacto@equipoconstructor.pe ]</a>
         <a href="#contacto">Lima, Perú</a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="foot-bottom reveal d3">
       <span>Equipo Constructor Perú © 2026, derechos reservados</span>
       <span class="sep">/</span>
       <a href="#">Políticas de Privacidad</a>

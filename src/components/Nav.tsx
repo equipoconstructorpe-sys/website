@@ -61,21 +61,12 @@ export default function Nav() {
     >
       <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         <a className="logo" href="#inicio" aria-label="Equipo Constructor Perú — inicio">
-          <svg
-            className="mark"
-            viewBox="0 0 52 60"
+          <img
+            src="/favicon.svg"
+            alt=""
             aria-hidden="true"
-            style={{ width: 26, height: 30, flexShrink: 0 }}
-          >
-            <polygon
-              points="26,3 49,16.5 49,43.5 26,57 3,43.5 3,16.5"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="6"
-            />
-            <line x1="20" y1="24" x2="34" y2="30" stroke="var(--ink)" strokeWidth="6" />
-            <line x1="20" y1="36" x2="34" y2="30" stroke="var(--ink)" strokeWidth="6" />
-          </svg>
+            style={{ width: 36, height: 'auto', flexShrink: 0 }}
+          />
           <span className="wm" style={{ fontFamily: 'var(--sans)', fontWeight: 700, fontSize: 13, letterSpacing: '0.12em', lineHeight: 1.1, textTransform: 'uppercase', color: 'var(--ink)' }}>
             Equipo<span style={{ display: 'block', fontWeight: 500, color: 'var(--stone)', letterSpacing: '0.16em' }}>Constructor</span>
           </span>

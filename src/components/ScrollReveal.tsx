@@ -4,10 +4,8 @@ export default function ScrollReveal() {
   useEffect(() => {
     const reveals = document.querySelectorAll<HTMLElement>('.reveal');
 
-    const revealAll = () => reveals.forEach((el) => el.classList.add('in'));
-
     if (!('IntersectionObserver' in window)) {
-      revealAll();
+      reveals.forEach((el) => el.classList.add('in'));
       return;
     }
 
@@ -25,9 +23,18 @@ export default function ScrollReveal() {
 
     reveals.forEach((el) => observer.observe(el));
 
+    // Fallback: only trigger elements currently visible in the viewport.
+    // Avoids prematurely playing off-screen scroll animations when
+    // no .reveal elements exist above the fold (e.g. full-height hero).
     const fallback = setTimeout(() => {
-      if (document.querySelectorAll('.reveal.in').length === 0) revealAll();
-    }, 600);
+      reveals.forEach((el) => {
+        if (el.classList.contains('in')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add('in');
+        }
+      });
+    }, 800);
 
     return () => {
       observer.disconnect();

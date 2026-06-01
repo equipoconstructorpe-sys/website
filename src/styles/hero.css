@@ -59,7 +59,11 @@
   position: relative;
   border-left: 1px solid var(--line);
   opacity: 0;
-  animation: fadeIn 1.4s ease forwards 0.2s;
+  animation: heroImgIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) both 0.1s;
+}
+@keyframes heroImgIn {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
 }
 .hero-right .ph { position: absolute; inset: 0; }
 .hero-meta {
@@ -77,6 +81,8 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   z-index: 2;
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards 1.0s;
 }
 .hero-meta span { opacity: 0.85; }
 
@@ -120,6 +126,8 @@
   transition: color 0.25s, border-color 0.25s;
 }
 .client:hover { color: var(--ink); border-color: var(--accent); }
+.client img { max-height: 30px; max-width: 120px; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.25s, opacity 0.25s; }
+.client:hover img { filter: grayscale(0); opacity: 1; }
 
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; }
