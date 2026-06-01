@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
@@ -18,11 +19,27 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(JSON.stringify({ error: 'Campos requeridos faltantes.' }), { status: 400 });
     }
 
-    const resend = new Resend(import.meta.env.RESEND_API_KEY);
+    // Read secrets/vars from the Cloudflare Workers runtime env. In production
+    // these come from the dashboard (Settings → Variables and Secrets); in local
+    // `astro dev` they come from `.dev.vars` via the platformProxy. Unlike
+    // `import.meta.env`, these are never inlined into the build output.
+    const apiKey = env.RESEND_API_KEY;
+    const mailTo = env.MAIL_TO;
+
+    if (!apiKey) {
+      console.error('Missing RESEND_API_KEY env var');
+      return new Response(JSON.stringify({ error: 'Configuración del servidor incompleta.' }), { status: 500 });
+    }
+    if (!mailTo) {
+      console.error('Missing MAIL_TO env var');
+      return new Response(JSON.stringify({ error: 'Configuración del servidor incompleta.' }), { status: 500 });
+    }
+
+    const resend = new Resend(apiKey);
 
     const { error } = await resend.emails.send({
-      from: import.meta.env.MAIL_FROM || 'Equipo Constructor <onboarding@resend.dev>',
-      to: [import.meta.env.MAIL_TO],
+      from: env.MAIL_FROM || 'Equipo Constructor <onboarding@resend.dev>',
+      to: [mailTo],
       replyTo: email,
       subject: `Nuevo contacto — ${nombre}`,
       html: `
@@ -56,14 +73,15 @@ export const POST: APIRoute = async ({ request }) => {
     });
 
     if (error) {
-      console.error('Resend error:', error);
-      return new Response(JSON.stringify({ error: 'Error al enviar el mensaje.' }), { status: 500 });
+      console.error('Resend error:', JSON.stringify(error));
+      return new Response(JSON.stringify({ error: `Resend: ${error.message}` }), { status: 500 });
     }
 
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   } catch (err) {
-    console.error('Contact API error:', err);
-    return new Response(JSON.stringify({ error: 'Error del servidor.' }), { status: 500 });
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error('Contact API error:', msg);
+    return new Response(JSON.stringify({ error: msg }), { status: 500 });
   }
 };
 
