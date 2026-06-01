@@ -7,8 +7,6 @@
 declare module 'cloudflare:workers' {
   export const env: {
     RESEND_API_KEY?: string;
-    MAIL_TO?: string;
-    MAIL_FROM?: string;
     [key: string]: unknown;
   };
 }

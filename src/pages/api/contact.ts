@@ -4,6 +4,12 @@ import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
+// Fixed sender/recipient — hardcoded so they survive Cloudflare deployments
+// (plaintext dashboard Variables can be wiped on deploy). Only the Resend API
+// key stays in the environment. `MAIL_FROM`'s domain must be verified in Resend.
+const MAIL_FROM = 'Equipo Constructor Perú <contacto@info.ecsa.pe>';
+const MAIL_TO = 'l.ar.pa@hotmail.com';
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json() as {
@@ -19,27 +25,22 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(JSON.stringify({ error: 'Campos requeridos faltantes.' }), { status: 400 });
     }
 
-    // Read secrets/vars from the Cloudflare Workers runtime env. In production
-    // these come from the dashboard (Settings → Variables and Secrets); in local
-    // `astro dev` they come from `.dev.vars` via the platformProxy. Unlike
-    // `import.meta.env`, these are never inlined into the build output.
+    // The Resend API key comes from the Cloudflare Workers runtime env — set it
+    // as an encrypted Secret so it survives deployments. In local `astro dev` it
+    // comes from `.dev.vars` via the platformProxy. It is never inlined into the
+    // build output (unlike `import.meta.env`).
     const apiKey = env.RESEND_API_KEY;
-    const mailTo = env.MAIL_TO;
 
     if (!apiKey) {
       console.error('Missing RESEND_API_KEY env var');
-      return new Response(JSON.stringify({ error: 'Configuración del servidor incompleta.' }), { status: 500 });
-    }
-    if (!mailTo) {
-      console.error('Missing MAIL_TO env var');
       return new Response(JSON.stringify({ error: 'Configuración del servidor incompleta.' }), { status: 500 });
     }
 
     const resend = new Resend(apiKey);
 
     const { error } = await resend.emails.send({
-      from: env.MAIL_FROM || 'Equipo Constructor <onboarding@resend.dev>',
-      to: [mailTo],
+      from: MAIL_FROM,
+      to: [MAIL_TO],
       replyTo: email,
       subject: `Nuevo contacto — ${nombre}`,
       html: `
