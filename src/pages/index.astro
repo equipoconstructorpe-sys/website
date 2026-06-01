@@ -1,0 +1,356 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav';
+import ContactForm from '../components/ContactForm';
+import ScrollReveal from '../components/ScrollReveal';
+import '../styles/global.css';
+import '../styles/nav.css';
+import '../styles/hero.css';
+import '../styles/sections.css';
+import '../styles/footer.css';
+---
+
+<Layout>
+  <Nav client:load />
+  <ScrollReveal client:load />
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow hero-eyebrow hero-anim a1">
+          <span class="num">01</span> Equipo Constructor Perú — Ingeniería &amp; Construcción
+        </div>
+        <h1 class="hero-anim a2">Construimos <em>confianza</em>. Transformamos espacios con excelencia.</h1>
+        <p class="hero-sub hero-anim a3">
+          Nuestra relación con cada cliente se fortalece en el tiempo gracias a los logros compartidos y al valor que generamos.
+        </p>
+        <div class="hero-actions hero-anim a4">
+          <a class="btn" href="#contacto">Contáctanos</a>
+          <a class="link" href="#">
+            <span class="ln">Ver brochure</span><span class="arr">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="ph dark has-img">
+          <img class="ph-img" src="/images/hero-main.jpg" alt="Real Plaza Puruchuco — proyecto emblemático" />
+        </div>
+        <div class="hero-meta">
+          <span>Lima · Perú</span><span>Presencia nacional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- clients band -->
+  <div class="clients">
+    <div class="wrap">
+      <span class="lbl">Clientes</span>
+      <div class="clients-row">
+        <div class="client">Real Plaza</div>
+        <div class="client">Intercorp Retail</div>
+        <div class="client">Mall Aventura</div>
+        <div class="client">Sodimac</div>
+        <div class="client">Tottus</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= NOSOTROS ======================= -->
+  <section class="section" id="nosotros">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="num">02</span> Nosotros</div>
+        <h2 class="sec-title">Quiénes somos</h2>
+      </div>
+
+      <div class="nos-top">
+        <p class="lead reveal">
+          Somos una empresa peruana con presencia activa en los sectores estratégicos de la economía nacional,
+          con soluciones integrales en ingeniería, construcción y mantenimiento.
+        </p>
+        <div class="nos-side reveal d1">
+          <p class="body">
+            En Equipo Constructor Perú creamos valor real para nuestros clientes, ejecutando proyectos seguros, de alta
+            calidad, y respetando tanto a nuestros equipos como al entorno. Construimos relaciones duraderas basadas en
+            confianza, compromiso y resultados.
+          </p>
+          <a class="link" href="#servicios"><span class="ln">Nuestros servicios</span><span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <div class="nos-figure reveal">
+        <div class="ph main has-img">
+          <img class="ph-img" src="/images/nos-equipo.jpg" alt="Equipo en obra — Equipo Constructor Perú" />
+        </div>
+        <div class="nos-map">
+          <span class="kicker">Cobertura</span>
+          <h3 class="serif">Llegamos a todo el Perú</h3>
+          <div class="ph has-img">
+            <img class="ph-img" src="/images/nos-mapa.png" alt="Proyectos a nivel nacional" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ESENCIA (dark) ======================= -->
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow on-dark"><span class="num">—</span> Nuestra esencia</div>
+        <h2 class="sec-title" style="color:#fff;">Lo que nos define</h2>
+      </div>
+      <div class="esencia">
+        <div class="col reveal">
+          <span class="idx">Misión</span>
+          <h3>Propósito</h3>
+          <p>
+            Brindar soluciones en el sector de la construcción e infraestructura, cumpliendo con nuestros compromisos,
+            generando valor y contribuyendo con el éxito de nuestros clientes y colaboradores.
+          </p>
+        </div>
+        <div class="col reveal d1">
+          <span class="idx">Visión</span>
+          <h3>Horizonte</h3>
+          <p>
+            Ser una empresa confiable, sólida e innovadora de alcance nacional y regional, como el socio estratégico de
+            nuestros clientes.
+          </p>
+        </div>
+        <div class="col reveal d2">
+          <span class="idx">Valores</span>
+          <h3>Principios</h3>
+          <ul class="valores-list">
+            <li><span class="n">01</span> Integridad</li>
+            <li><span class="n">02</span> Agilidad</li>
+            <li><span class="n">03</span> Innovación</li>
+            <li><span class="n">04</span> Calidad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICIOS ======================= -->
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="serv-intro">
+        <div class="reveal">
+          <div class="eyebrow"><span class="num">03</span> Servicios</div>
+          <h2 class="sec-title" style="margin-top:22px;">Lo que hacemos</h2>
+        </div>
+        <p class="lead reveal d1">
+          En Equipo Constructor Perú, la sinergia de nuestros servicios especializados nos otorga la capacidad
+          profesional y técnica para acompañar proyectos de cualquier envergadura, siempre con un enfoque en
+          sostenibilidad, innovación y mejora continua.
+        </p>
+      </div>
+
+      <div class="serv-cards">
+        <a class="serv-card reveal" href="#contacto">
+          <div class="ph dark has-img">
+            <img class="ph-img" src="/images/serv-construccion.jpg" alt="Proyecto de ingeniería y construcción" />
+          </div>
+          <div class="cap">
+            <h3>Ingeniería y Construcción</h3><span class="pill">01</span>
+          </div>
+        </a>
+        <a class="serv-card reveal d1" href="#contacto">
+          <div class="ph dark has-img">
+            <img class="ph-img" src="/images/serv-mantenimiento.jpg" alt="Trabajos de ingeniería y mantenimiento" />
+          </div>
+          <div class="cap">
+            <h3>Ingeniería y Mantenimiento</h3><span class="pill">02</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="detail">
+        <div class="reveal">
+          <div class="d-head">
+            <span class="kicker">Servicio 01</span>
+            <h3 class="serif">Ingeniería y Construcción</h3>
+          </div>
+          <p class="d-lead">
+            Con proyectos exitosos a nivel nacional, ofrecemos soluciones integrales en infraestructura y edificación,
+            respaldadas por metodologías de vanguardia como Lean Construction y Last Planner. Nuestra experiencia abarca
+            desde supermercados y centros comerciales hasta plantas industriales y universidades, garantizando cumplimiento
+            estricto de planos, especificaciones técnicas y estándares de seguridad. Nos comprometemos a entregar cada obra
+            en los plazos y presupuestos acordados, con eficiencia y confianza, desde la adjudicación hasta la entrega final.
+          </p>
+          <ul class="cap-list">
+            <li><span class="n">01</span><span class="t">Obras civiles, estructuras de concreto, albañilería y acero</span></li>
+            <li><span class="n">02</span><span class="t">Arquitectura, carpintería metálica, seguridad y evacuación</span></li>
+            <li><span class="n">03</span><span class="t">Instalaciones eléctricas, comunicaciones y detección de incendios</span></li>
+            <li><span class="n">04</span><span class="t">Instalaciones sanitarias y extinción de incendios</span></li>
+          </ul>
+        </div>
+        <div class="detail-media reveal d1">
+          <div class="ph dark has-img">
+            <img class="ph-img" src="/images/det-obra.jpg" alt="Obra en ejecución — construcción comercial" />
+          </div>
+          <div class="ph dark has-img">
+            <img class="ph-img" src="/images/det-entrega.jpg" alt="Centro comercial entregado" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROYECTOS ======================= -->
+  <section class="section" id="proyectos" style="background:var(--paper-2);">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="num">04</span> Proyectos</div>
+        <h2 class="sec-title">Obras que nos respaldan</h2>
+      </div>
+      <div class="proj-grid">
+        <figure class="proj feature reveal">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-01.jpg" alt="Remodelación de oficinas Real Plaza Chiclayo" /></div></div>
+          <figcaption class="meta">
+            <span class="n">01</span>
+            <div><h3 class="serif">Remodelación de oficinas Real Plaza</h3><span class="loc">Chiclayo</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proj reveal d1">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-02.jpg" alt="Reforzamiento estructural Real Plaza Salaverry" /></div></div>
+          <figcaption class="meta">
+            <span class="n">02</span>
+            <div><h3 class="serif">Reforzamiento estructural, oficinas Real Plaza</h3><span class="loc">Salaverry</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proj reveal">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-03.jpg" alt="Coworking y zonas de descanso Real Plaza Puruchuco" /></div></div>
+          <figcaption class="meta">
+            <span class="n">03</span>
+            <div><h3 class="serif">Coworking y zonas de descanso Real Plaza</h3><span class="loc">Puruchuco</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proj reveal d1">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-04.jpg" alt="Ampliación Real Plaza Primavera — locales comerciales Lima" /></div></div>
+          <figcaption class="meta">
+            <span class="n">04</span>
+            <div><h3 class="serif">Ampliación Real Plaza Primavera — locales comerciales</h3><span class="loc">Lima</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proj reveal d2">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-05.jpg" alt="Local Migracentro Real Plaza Chiclayo" /></div></div>
+          <figcaption class="meta">
+            <span class="n">05</span>
+            <div><h3 class="serif">Local Migracentro Real Plaza</h3><span class="loc">Chiclayo</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proj reveal d3">
+          <div class="frame"><div class="ph has-img"><img class="ph-img" src="/images/proy-06.jpg" alt="Habilitación de zona de cajeros Real Plaza Chiclayo" /></div></div>
+          <figcaption class="meta">
+            <span class="n">06</span>
+            <div><h3 class="serif">Habilitación de zona de cajeros Real Plaza</h3><span class="loc">Chiclayo</span></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SOSTENIBILIDAD ======================= -->
+  <section class="section" id="sostenibilidad">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="num">05</span> Sostenibilidad</div>
+        <h2 class="sec-title">Construimos hoy, cuidando el mañana</h2>
+        <p class="body" style="margin-top:24px;max-width:620px;">
+          Integramos criterios ambientales, sociales y de seguridad en cada etapa de obra: reducir el impacto de nuestras
+          operaciones, proteger a las personas y dejar un legado positivo en las comunidades donde construimos.
+        </p>
+      </div>
+      <div class="sos-grid">
+        <div class="sos-card reveal">
+          <span class="n">01</span>
+          <h3 class="serif">Medio ambiente</h3>
+          <p>Gestión responsable de residuos, uso eficiente de recursos y materiales con menor huella, priorizando prácticas de construcción limpia en cada proyecto.</p>
+        </div>
+        <div class="sos-card reveal d1">
+          <span class="n">02</span>
+          <h3 class="serif">Seguridad y salud</h3>
+          <p>Cultura de prevención y cumplimiento estricto de estándares de seguridad ocupacional para proteger a nuestros equipos y a todos los involucrados en la obra.</p>
+        </div>
+        <div class="sos-card reveal d2">
+          <span class="n">03</span>
+          <h3 class="serif">Compromiso social</h3>
+          <p>Generamos empleo local, fomentamos el desarrollo de proveedores de la zona y construimos relaciones de confianza con las comunidades vecinas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACTO (dark) ======================= -->
+  <section class="section dark" id="contacto">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <div class="eyebrow on-dark"><span class="num">06</span> Contacto</div>
+          <h2 class="sec-title">Conversemos sobre tu proyecto.</h2>
+          <div class="contact-info">
+            <div class="ci-item">
+              <span class="k">Dirección</span>
+              <span class="v">[ Dirección de la empresa ]<br />Lima, Perú</span>
+            </div>
+            <div class="ci-item">
+              <span class="k">Teléfono</span>
+              <span class="v">[ +51 000 000 000 ]</span>
+            </div>
+            <div class="ci-item">
+              <span class="k">Correo</span>
+              <span class="v">[ contacto@equipoconstructor.pe ]</span>
+            </div>
+            <div class="ci-item">
+              <span class="k">Horario</span>
+              <span class="v">[ Lun – Vie · 8:00 a.m. – 6:00 p.m. ]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal d1">
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="cert">
+      <span class="lbl">Certificaciones</span>
+      <div class="cert-badge">Mega · Homologado</div>
+      <div class="cert-badge">Hodelpe</div>
+    </div>
+    <div class="foot-main">
+      <div class="foot-brand">
+        <div class="display serif">Equipo Constructor</div>
+        <p>Ingeniería, construcción y mantenimiento con presencia nacional. Construimos confianza.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sostenibilidad">Sostenibilidad</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="#contacto">[ +51 000 000 000 ]</a>
+        <a href="#contacto">[ contacto@equipoconstructor.pe ]</a>
+        <a href="#contacto">Lima, Perú</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Equipo Constructor Perú © 2026, derechos reservados</span>
+      <span class="sep">/</span>
+      <a href="#">Políticas de Privacidad</a>
+      <span class="sep">/</span>
+      <a href="#">Canal Ético</a>
+    </div>
+  </footer>
+</Layout>

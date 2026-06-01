@@ -1,0 +1,98 @@
+/* ============================================================
+   NAV
+   ============================================================ */
+.logo { display: flex; align-items: center; gap: 13px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.25s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  height: 1.5px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.28s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+.nav-cta { margin-left: 6px; }
+.nav-cta a {
+  padding: 11px 22px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.nav-cta a::after { display: none; }
+.nav-cta a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+.nav-toggle span {
+  display: block;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 1080px) {
+  :root { --pad: 36px; }
+  .nav-links {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(360px, 84vw);
+    height: 100vh;
+    background: var(--paper);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 48px;
+    box-shadow: -16px 0 50px -24px rgba(0, 0, 0, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    z-index: 90;
+  }
+  .nav-links.open { transform: none; }
+  .nav-links a { font-size: 20px; letter-spacing: 0.04em; padding: 12px 0; }
+  .nav-cta { margin-left: 0; margin-top: 18px; }
+  .nav-toggle { display: flex; z-index: 95; }
+}
